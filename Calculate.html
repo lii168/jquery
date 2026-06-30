@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculate Area of Traingle</title>
+</head>
+<body>
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+    box {font-family: Arial; text-align: center; margin-top: 50px;}
+    input {display: block; margin:10px auto  ; padding: 8px; width:200px;}
+    button {padding: 10px 20px; margin: 10px; border: none; cursor: pointer; }
+    #clear{background-color: red; color:aliceblue}
+    #calculate { background-color: #2196f3; color: white; }
+
+    </style>
+    <head>
+        <body>
+            <h2>Calculate Area of Traingle</h2>
+             <input type="number" id="base" placeholder="Enter base">
+             <input type="number" id="height" placeholder="Enter height">
+             <p id="result">Area: </p>
+             <button id="clear">Clear</button>
+             <button id="calculate">Calculate</button>
+
+             <script>
+                $(document).ready(function(){
+                $("#calculate").click(function(){
+                let base = parseFloat($("#base").val());
+                let height = parseFloat($("#height").val());
+                if (!isNaN(base) && !isNaN(height)) {
+                let area = 0.5 * base * height;
+                $("#result").text("Area: " + area);
+        } else {
+          $("#result").text("Please enter valid numbers!");
+        }
+      });
+
+      $("#clear").click(function(){
+        $("#base").val('');
+        $("#height").val('');
+        $("#result").text("Area:");
+      });
+      });
+
+
+             </script>
+
+        </body>
+
+    </head>
+    
+
+    
+</body>
+</html>

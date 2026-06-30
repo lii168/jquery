@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="main-title">Hello jQuery!</h1>
+    <p id="main-paragraph">This is a test paragraph.</p>
+
+    <!-- Correct jQuery version -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/d3js/7.9.0/d3.min.js"></script> 
+
+    <script>
+        $(document).ready(function(){
+            // Change heading color using vanilla JS
+            document.getElementById('main-title').style.color = 'red'; 
+
+            // Change heading color using jQuery
+            $('#main-title').css('color','blue'); 
+
+            // Hide the paragraph using jQuery
+            $('#main-paragraph').hide(); 
+
+            // alert("Hello, jQuery is ready!");
+        });
+    </script>
+</body>
+</html>

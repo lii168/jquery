@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jQuery DOM Traversal - Full Example</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <style>
+    .highlight { color: red; font-weight: bold; }
+    .box { border: 1px solid #333; padding: 10px; margin: 5px; }
+    .red-text { color: green; }              /* Child text green */
+    .blue-bg { background-color: pink; }     /* Grandchild background pink */
+  </style>
+</head>
+<body>
+  <!-- Traversing Down the DOM Tree -->
+  <div class="section-title">Traversing Down the DOM Tree (descendants)</div>
+  <div class="descendants box">
+    <div class="parent-descendants box">
+      Parent
+      <p class="child box">Child 1</p>
+      <p class="child box">Child 2</p>
+      <div class="grandchild box">Grandchild</div>
+    </div>
+  </div>
+
+  <!-- Traversing Up the DOM Tree -->
+  <div class="section-title">Traversing Up the DOM Tree (ancestors)</div>
+  <div class="ancestors box">
+    <div class="parent box">
+      <p id="target">Target Element</p>
+    </div>
+  </div>
+
+  <!-- Traversing Sideways -->
+  <div class="section-title">Traversing Sideways (siblings)</div>
+  <div class="sibling box">
+    <p class="sibling">Sibling 1</p>
+    <p class="sibling">Sibling 2</p>
+    <p class="sibling">Sibling 3</p>
+  </div>
+
+  <script>
+    $(document).ready(function(){
+      // Traversing Down
+      $(".parent-descendants").children().addClass("highlight"); 
+      // Highlights direct children only (Child 1, Child 2, Grandchild)
+
+      $(".parent-descendants").find(".grandchild").css("background","yellow"); 
+      // Finds the nested descendant (Grandchild) and applies yellow background
+
+      // Direct children highlighted red
+      $(".parent-descendants").children().css("color", "red");
+
+      // Only the grandchild gets yellow background
+      $(".parent-descendants").find(".grandchild").css("background-color", "yellow");
+
+      // Target element’s parent gets a blue border
+      $("#target").parent().css("border", "2px solid blue");
+
+      // Siblings get purple text
+      $(".sibling").siblings().css("color", "purple");
+
+      $(".child").css("color", "green");             // text color green
+      $(".grandchild").css("background-color", "pink"); // background pink
+
+
+
+    
+    });
+  </script>
+</body>
+</html>
+
+
+
+    
+
